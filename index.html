@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Cazaoportunidades · Oportunidades inmobiliarias en Madrid</title>
+<meta name="description" content="Inmuebles bancarios, con inquilino y ocupados en Madrid. Seleccionamos las mejores oportunidades inmobiliarias por debajo de mercado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' rx='70' fill='%231E241C'/%3E%3Ccircle cx='160' cy='160' r='120' fill='none' stroke='%23F7F5EF' stroke-width='18'/%3E%3Cpath d='M100 176 L160 124 L220 176 L208 176 L208 234 L112 234 L112 176 Z' fill='%23F7F5EF'/%3E%3Cline x1='160' y1='60' x2='160' y2='260' stroke='%23FF3B3B' stroke-width='6'/%3E%3Cline x1='60' y1='160' x2='260' y2='160' stroke='%23FF3B3B' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E241C; --ink2:#4A5246; --muted:#6B7266; --line:#DCD8CC;
+  --paper:#FFFFFF; --cream:#F7F5EF; --red:#C8102E; --red-dk:#8E0B20; --night:#11150F;
+  --stencil:'Big Shoulders Stencil Display', Impact, sans-serif;
+  --sans:Inter, system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.stencil{font-family:var(--stencil);letter-spacing:.02em;line-height:.95}
+.red{color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-family:var(--sans)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:3px;background:var(--red)}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:44px;height:44px;flex:none}
+.brand .el{font-family:var(--stencil);font-weight:800;font-size:13px;letter-spacing:.35em;display:block;line-height:1}
+.brand .name{font-family:var(--stencil);font-weight:900;font-size:26px;line-height:1;display:block}
+nav.main{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav.main a,nav.main button{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-weight:600;font-size:15px;text-decoration:none;background:none;border:0;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.lang button{min-height:36px !important;padding:0 10px !important;font-size:13px !important}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.top .phone{font-weight:700;text-decoration:none;font-size:15px}
+@media (max-width:760px){
+  .top .phone,.hide-sm{display:none}
+  .brand .name{font-size:21px}
+  nav.main{width:100%;justify-content:space-between;padding-bottom:6px;flex-wrap:nowrap;gap:0}
+  nav.main a,nav.main button{padding:0 6px;font-size:14px;white-space:nowrap}
+  .top .wrap{min-height:56px;gap:6px}
+  .brand svg{width:34px;height:34px}
+  .lang button{min-height:32px !important;padding:0 8px !important}
+  html{scroll-padding-top:120px}
+}
+@media (max-width:390px){nav.main a,nav.main button{padding:0 4px;font-size:13px}.lang button{padding:0 6px !important}}
+
+/* Strip */
+.strip{background:var(--cream);border-bottom:1px solid var(--line);padding:18px 0}
+.strip-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.strip-head h2{margin:0;font-size:16px;font-weight:700}
+.strip-head span{font-size:13px;color:var(--muted)}
+.strip-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.mini{flex:0 0 220px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:6px;text-decoration:none;overflow:hidden}
+.mini .ph{height:110px;background:var(--ink) center/cover}
+.mini .b{padding:10px 12px;font-size:13px}
+.mini .p{font-weight:700;font-size:15px}
+
+/* Hero */
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-text{flex:999 1 520px;min-width:0}
+.hero h1{font-family:var(--stencil);font-weight:900;font-size:clamp(48px,8vw,96px);margin:18px 0 20px;line-height:.92}
+.hero p.lead{font-size:19px;color:var(--ink2);max-width:620px;margin:0 0 28px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{flex:1 1 300px;display:flex;justify-content:center}
+.hero-art svg{width:min(340px,80vw);height:auto}
+
+/* Categorías */
+.cats{padding:56px 0;background:var(--night);color:#ECE7D8}
+.cats .kicker{color:#B9B4A5}
+.cats h2{font-family:var(--stencil);font-weight:900;font-size:clamp(36px,5vw,56px);margin:14px 0 32px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cat{border:1px solid #39412F;border-radius:6px;padding:24px;background:#171D14}
+.cat .ic{width:44px;height:44px;color:#FF3B3B;margin-bottom:14px}
+.cat h3{margin:0 0 8px;font-size:19px}
+.cat p{margin:0;color:#B9B4A5;font-size:15px}
+
+/* Listado */
+.listing{padding:64px 0}
+.list-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.list-head h2{font-family:var(--stencil);font-weight:900;font-size:clamp(36px,5vw,56px);margin:10px 0 0}
+.list-head .note{color:var(--muted);font-size:14px;margin:6px 0 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:600;font-size:14px;cursor:pointer;font-family:var(--sans);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+select{min-height:40px;border:2px solid var(--ink);border-radius:4px;padding:0 10px;font-family:var(--sans);font-size:14px;font-weight:600;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:641px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:981px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:4/3;background:var(--ink) center/cover}
+.phbtn{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:zoom-in;padding:0}
+.cnt{position:absolute;right:12px;bottom:12px;background:rgba(17,21,15,.82);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:3px}
+.gal{position:fixed;inset:0;z-index:120;background:rgba(10,12,9,.95);display:none;flex-direction:column}
+.gal.open{display:flex}
+.gal .gh{display:flex;justify-content:space-between;align-items:center;color:#ECE7D8;padding:8px 12px;font-size:14px}
+.gal .gh .x{color:#fff}
+.gal .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;min-height:0}
+.gal .track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;min-width:0;padding:8px}
+.gal .track img{max-width:100%;max-height:100%;object-fit:contain}
+.gal .nv{display:flex;justify-content:center;gap:12px;padding:12px}
+.gal .nv button{min-width:120px;justify-content:center}
+.noph{position:absolute;inset:0;margin:auto;width:42%;height:auto;aspect-ratio:1;color:#3A4535}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:3px}
+.card .bd{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.loc{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.price{font-family:var(--stencil);font-weight:900;font-size:34px;line-height:1}
+.facts{font-size:14px;color:var(--ink2)}
+.yield{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;background:var(--cream);border-left:0;border-radius:4px;padding:8px 10px}
+.yield strong{color:var(--red-dk);white-space:nowrap}
+.desc{font-size:14px;color:var(--ink2);margin:0}
+.card .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.empty{border:2px dashed var(--line);border-radius:8px;padding:48px 24px;text-align:center}
+.empty svg{width:72px;height:72px;margin:0 auto 16px}
+.empty h3{font-family:var(--stencil);font-weight:900;font-size:36px;margin:0 0 10px}
+.empty p{color:var(--ink2);max-width:520px;margin:0 auto 20px}
+
+/* Mapa */
+.map{padding:56px 0;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.map h2{font-family:var(--stencil);font-weight:900;font-size:clamp(32px,4vw,48px);margin:10px 0 8px}
+.map ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.map li{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Contacto */
+.contact{padding:64px 0}
+.contact .box{border:2px solid var(--ink);border-radius:8px;padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact h2{font-family:var(--stencil);font-weight:900;font-size:clamp(32px,4vw,48px);margin:10px 0 8px}
+.contact p{margin:0;color:var(--ink2);max-width:560px}
+
+footer{background:var(--night);color:#B9B4A5;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer strong{color:#ECE7D8}
+footer a{color:#ECE7D8}
+
+/* Share */
+.share{position:fixed;inset:0;background:rgba(17,21,15,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.share.open{display:flex}
+.share .pn{background:#fff;border-radius:8px;padding:24px;width:min(420px,100%)}
+.share .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.share .hd h2{margin:0;font-size:18px}
+.share .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.share .opts .btn{justify-content:center}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px}
+
+/* Origen y cartera de fondos */
+.origin{margin:-12px 0 28px;max-width:620px;font-size:16px;color:var(--ink2);border-left:3px solid var(--red);padding-left:12px}
+.orig{position:absolute;top:12px;right:12px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:3px}
+.orig.own{background:var(--ink);color:#fff}
+.finder{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.finder input{flex:1 1 240px;min-height:44px;border:2px solid var(--ink);border-radius:4px;padding:0 12px;font-family:var(--sans);font-size:16px}
+.finder select{min-height:44px;flex:0 1 220px;max-width:100%}
+.count{font-size:14px;color:var(--muted);margin:0 0 16px}
+.debt{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;background:var(--cream);border-radius:4px;padding:8px 10px}
+.more{display:flex;justify-content:center;margin-top:28px}
+.card .ph.fd{background:var(--ink)}
+.card .ph.fd .fdcat{position:absolute;left:14px;bottom:12px;color:#ECE7D8;font-family:var(--stencil);font-weight:900;font-size:26px;letter-spacing:.03em}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="scope" viewBox="0 0 320 320">
+    <circle cx="160" cy="160" r="140" fill="none" stroke="currentColor" stroke-width="14"/>
+    <line x1="160" y1="10" x2="160" y2="74" stroke="currentColor" stroke-width="12"/>
+    <line x1="160" y1="246" x2="160" y2="310" stroke="currentColor" stroke-width="12"/>
+    <line x1="10" y1="160" x2="74" y2="160" stroke="currentColor" stroke-width="12"/>
+    <line x1="246" y1="160" x2="310" y2="160" stroke="currentColor" stroke-width="12"/>
+    <path d="M98 176 L160 122 L222 176 L210 176 L210 236 L110 236 L110 176 Z" fill="currentColor"/>
+    <rect x="148" y="196" width="24" height="40" fill="var(--hole,#fff)"/>
+    <line x1="160" y1="74" x2="160" y2="246" stroke="#C8102E" stroke-width="4"/>
+    <line x1="74" y1="160" x2="246" y2="160" stroke="#C8102E" stroke-width="4"/>
+    <circle cx="160" cy="160" r="11" fill="none" stroke="#C8102E" stroke-width="4"/>
+    <circle cx="160" cy="160" r="4.5" fill="#C8102E"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="El Cazaoportunidades, inicio">
+      <svg aria-hidden="true"><use href="#scope"/></svg>
+      <span><span class="el">EL</span><span class="name"><span class="red">CAZA</span>OPORTUNIDADES</span></span>
+    </a>
+    <nav class="main" aria-label="Principal">
+      <a href="#inmuebles" data-i18n="nav_list">Ver inmuebles</a>
+      <a href="#mapa" class="hide-sm" data-i18n="nav_map">Mapa</a>
+      <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+      <button type="button" id="shareBtn" aria-label="Compartir" data-i18n-aria="share">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      </button>
+      <span class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+    <a class="phone" href="tel:+34634008750">Orlando Parra · 634 00 87 50</a>
+    <a class="btn red hide-sm" id="waTop" href="#" target="_blank" rel="noopener" data-i18n="cta_contact">Contactar</a>
+  </div>
+</header>
+
+<section class="strip" id="strip" hidden>
+  <div class="wrap">
+    <div class="strip-head">
+      <h2 data-i18n="strip_title">Nuestras oportunidades</h2>
+      <span data-i18n="strip_sub">De menor a mayor precio</span>
+    </div>
+    <div class="strip-row" id="stripRow"></div>
+  </div>
+</section>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="kicker" data-i18n="hero_kicker">Madrid · Oportunidades en el punto de mira</div>
+      <h1><span data-i18n="hero_h1a">Cazamos las mejores</span> <span class="red" data-i18n="hero_h1b">oportunidades</span> <span data-i18n="hero_h1c">inmobiliarias de Madrid</span></h1>
+      <p class="lead" data-i18n="hero_lead">Inmuebles de banco, viviendas con inquilino y propiedades ocupadas a precios por debajo de mercado. Las localizamos, las analizamos y te las ponemos a tiro.</p>
+      <p class="origin" data-i18n="hero_origin">Es una selección curada: unas propiedades son propias, gestionadas directamente por La Comercial, y otras están en colaboración con otras agencias y profesionales.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#inmuebles" data-i18n="hero_cta1">Ver oportunidades</a>
+        <a class="btn ghost" id="waHero" href="#" target="_blank" rel="noopener" data-i18n="hero_cta2">Avísame de nuevas</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg style="color:var(--ink)"><use href="#scope"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="cats" aria-labelledby="catsTitle">
+  <div class="wrap">
+    <div class="kicker" data-i18n="cats_kicker">Qué cazamos</div>
+    <h2 id="catsTitle" data-i18n="cats_title">Cuatro tipos de oportunidad</h2>
+    <div class="cat-grid">
+      <div class="cat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+        <h3 data-i18n="cat1_t">Inmuebles de banco</h3>
+        <p data-i18n="cat1_p">Activos adjudicados por entidades financieras y fondos que salen al mercado con margen de negociación.</p>
+      </div>
+      <div class="cat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .8 3 3 3 6"/></svg>
+        <h3 data-i18n="cat2_t">Con inquilino</h3>
+        <p data-i18n="cat2_p">Viviendas alquiladas que se venden con contrato en vigor: rentabilidad desde el primer día o precio de entrada más bajo.</p>
+      </div>
+      <div class="cat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        <h3 data-i18n="cat3_t">Ocupados</h3>
+        <p data-i18n="cat3_p">Propiedades sin posesión, con el mayor descuento del mercado. Te explicamos la situación de cada una antes de comprar.</p>
+      </div>
+      <div class="cat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v11h14V10"/><path d="M10 21v-5a2 2 0 014 0v5"/></svg>
+        <h3 data-i18n="cat4_t">Libres</h3>
+        <p data-i18n="cat4_p">Viviendas y locales vacíos, listos para entrar a vivir, alquilar o reformar, sin inquilinos ni ocupantes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="listing" id="inmuebles" aria-labelledby="listTitle">
+  <div class="wrap">
+    <div class="list-head">
+      <div>
+        <div class="kicker" data-i18n="list_kicker">En el punto de mira</div>
+        <h2 id="listTitle" data-i18n="list_title">Oportunidades disponibles</h2>
+        <p class="note" data-i18n="list_note">La selección se actualiza de forma continua.</p>
+      </div>
+      <div class="controls">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="f_all">Todas</button>
+        <button class="chip" type="button" data-filter="banco" aria-pressed="false" data-i18n="f_banco">De banco</button>
+        <button class="chip" type="button" data-filter="inquilino" aria-pressed="false" data-i18n="f_inquilino">Con inquilino</button>
+        <button class="chip" type="button" data-filter="ocupado" aria-pressed="false" data-i18n="f_ocupado">Ocupados</button>
+        <button class="chip" type="button" data-filter="libre" aria-pressed="false" data-i18n="f_libre">Libres</button>
+        <button class="chip" type="button" data-filter="npl" aria-pressed="false" data-i18n="f_npl">Crédito (NPL)</button>
+        <label class="hide-sm" for="sort" style="position:absolute;left:-9999px" data-i18n="sort_label">Ordenar</label>
+        <select id="sort" aria-label="Ordenar">
+          <option value="asc" data-i18n="sort_asc">Precio: menor a mayor</option>
+          <option value="desc" data-i18n="sort_desc">Precio: mayor a menor</option>
+        </select>
+      </div>
+    </div>
+    <div class="finder">
+      <input type="search" id="q" data-i18n-ph="q_ph" placeholder="Buscar por calle, municipio o referencia" aria-label="Buscar">
+      <select id="zone" aria-label="Zona"></select>
+      <select id="cat" aria-label="Tipo de inmueble"></select>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn" type="button" id="moreBtn" hidden></button></div>
+  </div>
+</section>
+
+<section class="map" id="mapa" aria-labelledby="mapTitle">
+  <div class="wrap">
+    <div class="kicker" data-i18n="map_kicker">Ubicación</div>
+    <h2 id="mapTitle" data-i18n="map_title">Mapa de oportunidades</h2>
+    <p data-i18n="map_p">Cada oportunidad con su barrio y enlace directo a Google Maps.</p>
+    <ul id="mapList"></ul>
+  </div>
+</section>
+
+<section class="contact" id="contacto" aria-labelledby="contactTitle">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <div class="kicker" data-i18n="c_kicker">Contacto</div>
+        <h2 id="contactTitle" data-i18n="c_title">¿Buscas una oportunidad concreta?</h2>
+        <p data-i18n="c_p">Dinos zona, presupuesto y tipo de inmueble y te avisamos en cuanto tengamos uno a tiro.</p>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn red" id="waContact" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn ghost" href="tel:+34634008750">Orlando Parra · 634 00 87 50</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>El Cazaoportunidades</strong><br>
+      <span data-i18n="f_line">Oportunidades inmobiliarias en Madrid, España.</span>
+    </div>
+    <div>
+      <strong>Orlando Parra</strong><br>
+      <a href="tel:+34634008750">634 00 87 50</a><br>
+      <a href="mailto:lacomercialinmo@gmail.com">lacomercialinmo@gmail.com</a>
+    </div>
+    <div style="max-width:420px" data-i18n="f_disc">Precios y datos según la información disponible en el momento de publicación. La situación de cada inmueble (inquilino, ocupación, cargas) se detalla antes de cualquier compromiso.</div>
+  </div>
+</footer>
+
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-label="Galería">
+  <div class="gh"><span id="galCount"></span><button class="x" type="button" id="galClose" aria-label="Cerrar">×</button></div>
+  <div class="track" id="galTrack"></div>
+  <div class="nv"><button class="btn ghost" style="color:#fff;border-color:#fff" type="button" id="galPrev" data-i18n="prev">Anterior</button><button class="btn red" type="button" id="galNext" data-i18n="next">Siguiente</button></div>
+</div>
+
+<div class="share" id="share" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="pn">
+    <div class="hd">
+      <h2 id="shareTitle" data-i18n="share_title">Compartir esta página</h2>
+      <button class="x" type="button" id="shareClose" aria-label="Cerrar">×</button>
+    </div>
+    <div class="opts">
+      <button class="btn ghost" type="button" id="copyLink" data-i18n="share_copy">Copiar enlace</button>
+      <a class="btn ghost" id="shWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+      <a class="btn ghost" id="shMail" href="#" data-i18n="share_mail">Correo</a>
+      <a class="btn ghost" id="shTg" target="_blank" rel="noopener" href="#">Telegram</a>
+    </div>
+  </div>
+</div>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+/* =========================================================
+   INMUEBLES — aquí se añaden las oportunidades.
+   tipo: "banco" | "inquilino" | "ocupado"
+   foto: URL o ruta (p. ej. "fotos/ref-001.jpg")
+   ========================================================= */
+const INMUEBLES = [
+  {
+    ref: "CZ-001", tipo: "inquilino", origen: "propia",
+    titulo: { es: "Piso alquilado en Ciempozuelos", en: "Tenanted flat in Ciempozuelos" },
+    barrio: "Av. de Belén", distrito: "Ciempozuelos",
+    precio: 127000, renta: 585,
+    m2: 63, hab: 3, planta: "2ª", anio: 1980,
+    extras: { es: "Exterior · Terraza · Aire acondicionado · Comunidad 35 €/mes · Cert. energético F (consumo) / E (emisiones)", en: "Exterior · Balcony · Air conditioning · Service charge €35/mo · Energy rating F (consumption) / E (emissions)" },
+    desc: {
+      es: "Edificio de 1980 de construcción sólida de ladrillo. Vendido con inquilinos de 12 años en la vivienda, muy buenos pagadores. Precio con todos los honorarios incluidos.",
+      en: "Solidly built 1980 brick building. Sold with tenants who have lived here for 12 years and always pay on time. Price includes all fees."
+    },
+    fotos: [1,2,3,4,5,6,7,8,9].map(n=>"fotos/cz-001-0"+n+".jpg"),
+    ficha: "cz-001.html",
+    maps: "https://www.google.com/maps/search/?api=1&query=Avenida+de+Bel%C3%A9n+Ciempozuelos"
+  },
+  {
+    ref: "CZ-002", tipo: "libre", libre: 1,
+    contacto: { nombre: "Antonio Gila", tel: "641 18 89 59", wa: "34641188959" },
+    titulo: { es: "Piso asequible y listo para entrar a vivir en San Diego", en: "Affordable, move-in-ready flat in San Diego" },
+    barrio: "San Diego", distrito: "Puente de Vallecas",
+    precio: 155000,
+    m2: 35, hab: 1, banos: 1, planta: "3ª",
+    extras: { es: "Sin ascensor · Orientación sureste · Aire acondicionado · Armarios empotrados · Cocina equipada · Azotea comunitaria · Sin amueblar", en: "No lift · South-east facing · Air conditioning · Built-in wardrobes · Fitted kitchen · Shared roof terrace · Unfurnished" },
+    desc: {
+      es: "Una forma asequible de tener casa propia en Madrid, junto al metro y sin hacer obra. Piso de un dormitorio en buen estado, listo para entrar a vivir. Salón, cocina equipada, baño y armarios empotrados, con luz natural en todas las estancias gracias a su orientación sureste. Agua caliente eléctrica y sin calefacción. El edificio tiene azotea comunitaria y el metro de Puente de Vallecas queda a unos 8 minutos andando. Precio con todos los honorarios incluidos.",
+      en: "An affordable way to own a home in Madrid, next to the metro and with no works needed. One-bedroom flat in good condition, ready to move into. Living room, fitted kitchen, bathroom and built-in wardrobes, with natural light in every room thanks to its south-east aspect. Electric hot water, no heating. The building has a shared roof terrace and Puente de Vallecas metro is about an 8-minute walk away. Price includes all fees."
+    },
+    fotos: [1,2,3,4,5,6].map(n=>"fotos/cz-002-0"+n+".jpg"),
+    ficha: "cz-002.html",
+    maps: "https://www.google.com/maps/search/?api=1&query=Calle+Felisa+M%C3%A9ndez+Madrid"
+  },
+];
+
+/* Cartera de fondos y bancos en colaboración: se carga de fondos.json */
+let FONDOS = [];
+const CAT_EN = {Viviendas:"Homes",Garajes:"Parking spaces",Oficinas:"Offices",Terrenos:"Land",Locales:"Retail units",Naves:"Warehouses",Trasteros:"Storage rooms",Otros:"Other",Edificios:"Buildings","Obras Paradas":"Unfinished builds",Negocios:"Businesses"};
+const CAT_1 = {Viviendas:["Vivienda","Home"],Garajes:["Garaje","Parking space"],Oficinas:["Oficina","Office"],Terrenos:["Terreno","Land"],Locales:["Local","Retail unit"],Naves:["Nave","Warehouse"],Trasteros:["Trastero","Storage room"],Otros:["Inmueble","Property"],Edificios:["Edificio","Building"],"Obras Paradas":["Obra parada","Unfinished build"],Negocios:["Negocio","Business"]};
+const PAGE = 24;
+let shown = PAGE, q = "", zone = "", cat = "";
+
+const WA = "34634008750";
+INMUEBLES.forEach(p=>{ if(!p.foto && p.fotos && p.fotos.length) p.foto=p.fotos[0]; });
+
+const T = {
+  es:{
+    nav_list:"Ver inmuebles",nav_map:"Mapa",nav_contact:"Contacto",share:"Compartir",cta_contact:"Contactar",
+    strip_title:"Nuestras oportunidades",strip_sub:"De menor a mayor precio",
+    hero_kicker:"Madrid · Oportunidades en el punto de mira",hero_h1a:"Cazamos las mejores",hero_h1b:"oportunidades",hero_h1c:"inmobiliarias de Madrid",
+    hero_lead:"Inmuebles de banco, viviendas con inquilino y propiedades ocupadas a precios por debajo de mercado. Las localizamos, las analizamos y te las ponemos a tiro.",
+    hero_cta1:"Ver oportunidades",hero_cta2:"Avísame de nuevas",
+    hero_origin:"Es una selección curada: unas propiedades son propias, gestionadas directamente por La Comercial, y otras están en colaboración con otras agencias y profesionales.",
+    f_npl:"Crédito (NPL)",t_npl:"Crédito (NPL)",q_ph:"Buscar por calle, municipio o referencia",all_zones:"Todas las zonas",all_cats:"Todos los inmuebles",
+    o_propia:"Propia",o_colab:"En colaboración",ask:"Precio a consultar",debt:"Deuda:",appraisal:"Tasación:",vpo:"VPO",in_:"en",
+    count:"{n} oportunidades",more:"Ver más ({n} restantes)",
+    list_note2:"Unas son propias, gestionadas directamente por La Comercial, y otras en colaboración con otras agencias y profesionales.",
+    contact_fd:"Contacto:",call:"Llamar a {n}",
+    wa_fd:"Hola, me interesa la oportunidad {ref} ({titulo}). ¿Me dais más información?",
+    cats_kicker:"Qué cazamos",cats_title:"Cuatro tipos de oportunidad",
+    cat1_t:"Inmuebles de banco",cat1_p:"Activos adjudicados por entidades financieras y fondos que salen al mercado con margen de negociación.",
+    cat2_t:"Con inquilino",cat2_p:"Viviendas alquiladas que se venden con contrato en vigor: rentabilidad desde el primer día o precio de entrada más bajo.",
+    cat3_t:"Ocupados",cat3_p:"Propiedades sin posesión, con el mayor descuento del mercado. Te explicamos la situación de cada una antes de comprar.",
+    list_kicker:"En el punto de mira",list_title:"Oportunidades disponibles",list_note:"Unas son propias, gestionadas directamente por La Comercial, y otras en colaboración con otras agencias y profesionales. La selección se actualiza de forma continua.",
+    f_all:"Todas",f_banco:"De banco",f_inquilino:"Con inquilino",f_ocupado:"Ocupados",
+    sort_label:"Ordenar",sort_asc:"Precio: menor a mayor",sort_desc:"Precio: mayor a menor",
+    map_kicker:"Ubicación",map_title:"Mapa de oportunidades",map_p:"Cada oportunidad con su barrio y enlace directo a Google Maps.",
+    c_kicker:"Contacto",c_title:"¿Buscas una oportunidad concreta?",c_p:"Dinos zona, presupuesto y tipo de inmueble y te avisamos en cuanto tengamos uno a tiro.",
+    f_line:"Oportunidades inmobiliarias en Madrid, España.",
+    f_disc:"Precios y datos según la información disponible en el momento de publicación. La situación de cada inmueble (inquilino, ocupación, cargas) se detalla antes de cualquier compromiso.",
+    share_title:"Compartir esta página",share_copy:"Copiar enlace",share_mail:"Correo",copied:"¡Enlace copiado!",
+    t_banco:"De banco",t_inquilino:"Con inquilino",t_ocupado:"Ocupado",t_libre:"Libre",f_libre:"Libres",libre:"Libre, sin ocupantes",cat4_t:"Libres",cat4_p:"Viviendas y locales vacíos, listos para entrar a vivir, alquilar o reformar, sin inquilinos ni ocupantes.",
+    hab:"hab.",banos:"baños",bano:"baño",planta:"planta",ascensor:"ascensor",ficha:"Ficha y dossier de zona →",maps:"Ver en Google Maps",
+    empty_t:"Oportunidades en camino",empty_p:"Estamos cargando las primeras oportunidades. Déjanos tu WhatsApp y te avisamos antes que a nadie.",empty_cta:"Quiero que me aviséis",
+    none_filter:"No hay oportunidades de este tipo ahora mismo.",map_empty:"El mapa se completará al publicar las primeras oportunidades.",
+    anio:"Año",photos:"fotos",prev:"Anterior",next:"Siguiente",close:"Cerrar",rented:"Alquilado:",per_month:"/mes",gross_yield:"Rentabilidad bruta:",
+    wa_general:"Hola, vengo de El Cazaoportunidades y quiero información sobre oportunidades inmobiliarias en Madrid.",
+    wa_prop:"Hola, me interesa la oportunidad {ref} ({titulo}) por {precio}. ¿Me dais más información?"
+  },
+  en:{
+    nav_list:"Properties",nav_map:"Map",nav_contact:"Contact",share:"Share",cta_contact:"Contact us",
+    strip_title:"Our opportunities",strip_sub:"From lowest to highest price",
+    hero_kicker:"Madrid · Deals in our crosshairs",hero_h1a:"We hunt down Madrid's best",hero_h1b:"property deals",hero_h1c:"",
+    hero_lead:"Bank-owned homes, tenanted flats and occupied properties priced below market. We find them, analyse them and put them within your reach.",
+    hero_cta1:"See opportunities",hero_cta2:"Alert me to new ones",
+    hero_origin:"A curated selection: some properties are our own, managed directly by La Comercial, and others come through collaboration with other agencies and professionals.",
+    f_npl:"Debt (NPL)",t_npl:"Debt (NPL)",q_ph:"Search by street, town or reference",all_zones:"All areas",all_cats:"All property types",
+    o_propia:"Our own",o_colab:"In collaboration",ask:"Price on request",debt:"Debt:",appraisal:"Valuation:",vpo:"Social housing (VPO)",in_:"in",
+    count:"{n} opportunities",more:"Show more ({n} left)",
+    list_note2:"Some are our own, managed directly by La Comercial, and others come through collaboration with other agencies and professionals.",
+    contact_fd:"Contact:",call:"Call {n}",
+    wa_fd:"Hi, I'm interested in opportunity {ref} ({titulo}). Could you send me more details?",
+    cats_kicker:"What we hunt",cats_title:"Four kinds of opportunity",
+    cat1_t:"Bank-owned",cat1_p:"Repossessed assets from banks and funds, released to the market with room to negotiate.",
+    cat2_t:"With tenant",cat2_p:"Rented homes sold with a lease in place: income from day one or a lower entry price.",
+    cat3_t:"Occupied",cat3_p:"Properties without vacant possession, carrying the deepest discounts. We explain each one's situation before you buy.",
+    list_kicker:"In our sights",list_title:"Available opportunities",list_note:"Some are our own, managed directly by La Comercial, and others come through collaboration with other agencies and professionals. The selection is updated continuously.",
+    f_all:"All",f_banco:"Bank-owned",f_inquilino:"With tenant",f_ocupado:"Occupied",
+    sort_label:"Sort",sort_asc:"Price: low to high",sort_desc:"Price: high to low",
+    map_kicker:"Location",map_title:"Opportunity map",map_p:"Every opportunity with its neighbourhood and a direct Google Maps link.",
+    c_kicker:"Contact",c_title:"Looking for something specific?",c_p:"Tell us the area, budget and property type and we'll alert you as soon as we have one in our sights.",
+    f_line:"Property opportunities in Madrid, Spain.",
+    f_disc:"Prices and details reflect the information available at the time of publication. Each property's situation (tenant, occupation, charges) is disclosed before any commitment.",
+    share_title:"Share this page",share_copy:"Copy link",share_mail:"Email",copied:"Link copied!",
+    t_banco:"Bank-owned",t_inquilino:"With tenant",t_ocupado:"Occupied",t_libre:"Vacant",f_libre:"Vacant",libre:"Vacant possession",cat4_t:"Vacant",cat4_p:"Empty homes and premises, ready to move into, let or renovate, with no tenants or occupants.",
+    hab:"bed",banos:"bath",bano:"bath",planta:"floor",ascensor:"lift",ficha:"Listing and area guide →",maps:"View on Google Maps",
+    empty_t:"Opportunities on the way",empty_p:"We're loading the first opportunities. Leave us your WhatsApp and you'll hear before anyone else.",empty_cta:"Alert me",
+    none_filter:"No opportunities of this type right now.",map_empty:"The map will fill in once the first opportunities are published.",
+    anio:"Built",photos:"photos",prev:"Previous",next:"Next",close:"Close",rented:"Let at:",per_month:"/month",gross_yield:"Gross yield:",
+    wa_general:"Hi, I found you on El Cazaoportunidades and I'd like information about property opportunities in Madrid.",
+    wa_prop:"Hi, I'm interested in opportunity {ref} ({titulo}) at {precio}. Could you send me more details?"
+  }
+};
+
+let lang = "es", filter = "all", sort = "asc";
+try{
+  const q = new URLSearchParams(location.search).get("lang");
+  const saved = localStorage.getItem("cz_lang");
+  if(q==="en"||q==="es") lang=q; else if(saved==="en"||saved==="es") lang=saved;
+}catch(e){}
+
+const $ = s=>document.querySelector(s);
+const t = k=>T[lang][k] ?? T.es[k] ?? "";
+const L = v=> (v && typeof v==="object") ? (v[lang]||v.es||"") : (v||"");
+const eur = n=> new Intl.NumberFormat(lang==="en"?"en-GB":"es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+const pct = n=> new Intl.NumberFormat(lang==="en"?"en-GB":"es-ES",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(n);
+const esc = s=> String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = (msg,num)=> "https://wa.me/"+(num||WA)+"?text="+encodeURIComponent(msg);
+const ORLANDO = { nombre:"Orlando Parra", tel:"634 00 87 50", wa:"34634008750" };
+
+function facts(p){
+  const a=[];
+  if(p.m2) a.push(p.m2+" m²");
+  if(p.hab) a.push(p.hab+" "+t("hab"));
+  if(p.banos) a.push(p.banos+" "+(String(p.banos)==="1"?t("bano"):t("banos")));
+  if(p.planta) a.push(t("planta")+" "+p.planta);
+  if(p.ascensor) a.push(t("ascensor"));
+  if(p.anio) a.push(t("anio")+" "+p.anio);
+  if(p.vpo) a.push(t("vpo"));
+  if(p.libre && p.tipo!=="libre") a.push(t("libre"));
+  if(p.extras) a.push(L(p.extras));
+  if(p.estado) a.push(L(p.estado));
+  return a.join(" · ");
+}
+
+function render(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=t(el.dataset.i18n); if(v!==undefined) el.textContent=v; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=> el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  document.querySelectorAll(".lang button").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  document.querySelectorAll("[data-filter]").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.filter===filter)));
+  ["waTop","waHero","waContact","waFloat"].forEach(id=> $("#"+id).href = wa(t("wa_general")));
+
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=> el.placeholder = t(el.dataset.i18nPh));
+  const ALL = INMUEBLES.concat(FONDOS);
+  const zs = [...new Set(ALL.map(p=>p.distrito))].sort((a,b)=>(a!=="Madrid capital")-(b!=="Madrid capital")||a.localeCompare(b,"es"));
+  $("#zone").innerHTML = `<option value="">${esc(t("all_zones"))}</option>`+zs.map(z=>`<option ${z===zone?"selected":""}>${esc(z)}</option>`).join("");
+  const cs = [...new Set(FONDOS.map(p=>p.cat))].sort((a,b)=>a.localeCompare(b,"es"));
+  $("#cat").innerHTML = `<option value="">${esc(t("all_cats"))}</option>`+cs.map(c=>`<option value="${esc(c)}" ${c===cat?"selected":""}>${esc(lang==="en"?(CAT_EN[c]||c):c)}</option>`).join("");
+  const pv = p=> p.precio || (sort==="asc"?1e12:-1e12);
+  const sortedOwn = [...INMUEBLES].sort((a,b)=> sort==="asc" ? a.precio-b.precio : b.precio-a.precio);
+  const sorted = [...ALL].sort((a,b)=> (!FONDOS.includes(b))-(!FONDOS.includes(a)) || (sort==="asc" ? pv(a)-pv(b) : pv(b)-pv(a)));
+  const qq = q.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const list = sorted.filter(p=> (filter==="all" || p.tipo===filter || (filter==="libre" && p.libre)) && (!zone || p.distrito===zone) && (!cat || p.cat===cat || (!p.cat && cat==="Viviendas"))
+    && (!qq || p._s.includes(qq)));
+  $("#count").textContent = t("count").replace("{n}", list.length.toLocaleString(lang==="en"?"en-GB":"es-ES"));
+  const mb = $("#moreBtn");
+  mb.hidden = list.length <= shown;
+  mb.textContent = t("more").replace("{n}", (list.length-shown).toLocaleString(lang==="en"?"en-GB":"es-ES"));
+  const grid = $("#grid");
+
+  if(!INMUEBLES.length){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      <svg aria-hidden="true" style="color:var(--ink)"><use href="#scope"/></svg>
+      <h3>${esc(t("empty_t"))}</h3><p>${esc(t("empty_p"))}</p>
+      <a class="btn red" href="${wa(t("wa_general"))}" target="_blank" rel="noopener">${esc(t("empty_cta"))}</a></div>`;
+  } else if(!list.length){
+    grid.innerHTML = `<p class="empty" style="grid-column:1/-1">${esc(t("none_filter"))}</p>`;
+  } else {
+    grid.innerHTML = list.slice(0,shown).map(p=>{
+      const msg = p.precio ? t("wa_prop").replace("{ref}",p.ref).replace("{titulo}",L(p.titulo)).replace("{precio}",eur(p.precio))
+                           : t("wa_fd").replace("{ref}",p.ref).replace("{titulo}",L(p.titulo));
+      const own = p.origen==="propia";
+      const ct = p.contacto || ORLANDO;
+      return `<article class="card">
+        <div class="ph${p.foto?"":" fd"}" ${p.foto?`style="background-image:url('${esc(p.foto)}')"`:""} role="img" aria-label="${esc(L(p.titulo))}">
+          ${p.fotos&&p.fotos.length?`<button type="button" class="phbtn" data-gal="${esc(p.ref)}" aria-label="${esc(L(p.titulo))} · ${p.fotos.length} ${esc(t("photos"))}"><span class="cnt">${p.fotos.length} ${esc(t("photos"))}</span></button>`:""}
+          ${p.foto?"":`<svg class="noph" aria-hidden="true" style="--hole:var(--ink)"><use href="#scope"/></svg>`}
+          ${!p.foto&&p.cat?`<span class="fdcat">${esc(L(p.tp1))}</span>`:""}
+          <span class="tag">${esc(t("t_"+p.tipo))}</span>
+</div>
+        <div class="bd">
+          <div class="loc"><span>${esc([p.barrio,p.distrito].filter(Boolean).join(" · "))}</span><span>Ref. ${esc(p.ref)}</span></div>
+          <h3>${esc(L(p.titulo))}</h3>
+          <div class="price"${p.precio?"":' style="font-size:24px"'}>${p.precio?eur(p.precio):esc(t("ask"))}</div>
+          ${p.deuda||p.tasacion?`<div class="debt">${p.deuda?`<span>${esc(t("debt"))} <strong>${eur(p.deuda)}</strong></span>`:""}${p.tasacion?`<span>${esc(t("appraisal"))} <strong>${eur(p.tasacion)}</strong></span>`:""}</div>`:""}
+          ${p.renta?`<div class="yield"><span>${esc(t("rented"))} <strong>${eur(p.renta)}${esc(t("per_month"))}</strong></span><span>${esc(t("gross_yield"))} <strong>${pct(p.renta*12/p.precio)}</strong></span></div>`:""}
+          ${facts(p)?`<div class="facts">${esc(facts(p))}</div>`:""}
+          ${own?"":`<div class="facts"><strong>${esc(t("contact_fd"))}</strong> ${esc(ct.nombre)} · ${esc(ct.tel)}</div>`}
+          ${p.desc?`<p class="desc">${esc(L(p.desc))}</p>`:""}
+          <div class="act">
+            ${p.ficha?`<a class="btn ghost" href="${esc(p.ficha)}">${esc(t("ficha"))}</a>`:""}
+            <a class="btn red" href="${wa(msg,ct.wa)}" target="_blank" rel="noopener">WhatsApp</a>
+            ${own?"":`<a class="btn ghost" href="tel:+${esc(ct.wa)}">${esc(t("call").replace("{n}",ct.nombre.split(" ")[0]))}</a>`}
+          </div>
+        </div></article>`;
+    }).join("");
+  }
+
+  const strip = $("#strip");
+  if(INMUEBLES.length){
+    strip.hidden=false;
+    $("#stripRow").innerHTML = [...INMUEBLES].sort((a,b)=>a.precio-b.precio).map(p=>`
+      <a class="mini" href="#inmuebles"><div class="ph" ${p.foto?`style="background-image:url('${esc(p.foto)}')"`:""}></div>
+      <div class="b"><div>${esc(L(p.titulo))}</div><div>${p.m2?p.m2+" m² · ":""}${esc(p.barrio)}</div><div class="p">${eur(p.precio)}</div>${p.renta?`<div>${esc(t("gross_yield"))} ${pct(p.renta*12/p.precio)}</div>`:""}</div></a>`).join("");
+  } else strip.hidden=true;
+
+  $("#mapList").innerHTML = INMUEBLES.length
+    ? sortedOwn.map(p=>`<li><span><strong>${esc(L(p.titulo))}</strong> — ${esc(p.barrio)}, ${esc(p.distrito)}</span>
+        <a href="${esc(p.maps||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.barrio+" Madrid")))}" target="_blank" rel="noopener">${esc(t("maps"))}</a></li>`).join("")
+    : `<li>${esc(t("map_empty"))}</li>`;
+
+  const url = location.href.split("#")[0];
+  $("#shWa").href = wa(t("hero_kicker")+" — "+url);
+  $("#shMail").href = "mailto:?subject="+encodeURIComponent("El Cazaoportunidades")+"&body="+encodeURIComponent(url);
+  $("#shTg").href = "https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent("El Cazaoportunidades");
+}
+
+document.querySelectorAll(".lang button").forEach(b=> b.addEventListener("click",()=>{
+  lang=b.dataset.lang; try{localStorage.setItem("cz_lang",lang)}catch(e){} render();
+}));
+document.querySelectorAll("[data-filter]").forEach(b=> b.addEventListener("click",()=>{ filter=b.dataset.filter; shown=PAGE; render(); }));
+$("#sort").addEventListener("change",e=>{ sort=e.target.value; shown=PAGE; render(); });
+$("#shareBtn").addEventListener("click",()=> $("#share").classList.add("open"));
+$("#shareClose").addEventListener("click",()=> $("#share").classList.remove("open"));
+$("#share").addEventListener("click",e=>{ if(e.target.id==="share") e.currentTarget.classList.remove("open"); });
+$("#copyLink").addEventListener("click",async e=>{
+  try{ await navigator.clipboard.writeText(location.href.split("#")[0]); e.target.textContent=t("copied"); }catch(err){}
+});
+let galIdx=0,galN=0;
+function galGo(i){ const tr=$("#galTrack"); galIdx=Math.max(0,Math.min(galN-1,i)); tr.children[galIdx]?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"}); $("#galCount").textContent=(galIdx+1)+" / "+galN; }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-gal]"); if(!b) return;
+  const p=INMUEBLES.find(x=>x.ref===b.dataset.gal); if(!p) return;
+  galN=p.fotos.length;
+  $("#galTrack").innerHTML=p.fotos.map((f,i)=>`<figure><img src="${esc(f)}" alt="${esc(L(p.titulo))} — ${i+1}" loading="lazy"></figure>`).join("");
+  $("#gal").classList.add("open"); document.body.style.overflow="hidden"; galIdx=0; $("#galCount").textContent="1 / "+galN; $("#galClose").focus();
+});
+function galClose(){ $("#gal").classList.remove("open"); document.body.style.overflow=""; }
+$("#galClose").addEventListener("click",galClose);
+$("#galPrev").addEventListener("click",()=>galGo(galIdx-1));
+$("#galNext").addEventListener("click",()=>galGo(galIdx+1));
+$("#galTrack").addEventListener("scroll",e=>{ const tr=e.target; const i=Math.round(tr.scrollLeft/tr.clientWidth); if(i!==galIdx){galIdx=i;$("#galCount").textContent=(i+1)+" / "+galN;} },{passive:true});
+$("#gal").addEventListener("keydown",e=>{ if(e.key==="ArrowRight")galGo(galIdx+1); else if(e.key==="ArrowLeft")galGo(galIdx-1); else if(e.key==="Escape")galClose(); });
+$("#q").addEventListener("input",e=>{ q=e.target.value; shown=PAGE; render(); });
+$("#zone").addEventListener("change",e=>{ zone=e.target.value; shown=PAGE; render(); });
+$("#cat").addEventListener("change",e=>{ cat=e.target.value; shown=PAGE; render(); });
+$("#moreBtn").addEventListener("click",()=>{ shown+=PAGE; render(); });
+const norm = s=> String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+INMUEBLES.forEach(p=>{ p._s = norm([p.ref,L(p.titulo),p.barrio,p.distrito].join(" ")); });
+render();
+fetch("fondos.json").then(r=>r.json()).then(d=>{
+  FONDOS = d.map(o=>{
+    const en = CAT_EN[o.c]||o.c;
+    const p = { ref:o.r, tipo:o.t, origen:"colab", cat:o.c,
+      titulo:{ es:o.tp+" en "+o.z, en:((CAT_1[o.c]||[])[1]||o.tp)+" in "+o.z },
+      tp1:{ es:(CAT_1[o.c]||[o.c])[0], en:(CAT_1[o.c]||[o.c,o.c])[1] },
+      barrio:o.st||o.s||"", distrito:o.z, precio:o.p||0, deuda:o.d, tasacion:o.ta,
+      m2:o.m, hab:o.h, banos:o.b, anio:o.a, vpo:o.v, libre:o.l,
+      maps:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([o.st,o.z,"Madrid"].filter(Boolean).join(", ")) };
+    p._s = norm([o.r,o.tp,o.c,en,o.st,o.s,o.z].join(" "));
+    return p;
+  });
+  render();
+}).catch(()=>{});
+</script>
+</body>
+</html>
